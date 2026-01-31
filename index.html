@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لسوستي</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+  font-family:'Cairo',sans-serif;
+  overflow:hidden;
+  text-align:center;
+}
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .8s ease;
+}
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+}
+button{
+  margin:15px;
+  padding:14px 36px;
+  font-size:22px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,#ff4f9a,#ff85c1);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,79,154,.5);
+}
+button:hover{transform:scale(1.05);}
+img.moving-image{
+  width:120px;
+  position:absolute;
+  border-radius:15px;
+  opacity:0.9;
+  animation:wave 10s ease-in-out infinite alternate;
+}
+@keyframes wave{
+  0%{transform:translateY(0px) translateX(0px) rotate(0deg);}
+  25%{transform:translateY(-30px) translateX(15px) rotate(10deg);}
+  50%{transform:translateY(-50px) translateX(-15px) rotate(-10deg);}
+  75%{transform:translateY(-30px) translateX(15px) rotate(5deg);}
+  100%{transform:translateY(0px) translateX(0px) rotate(0deg);}
+}
+.rose{
+  position:absolute;
+  font-size:24px;
+  animation:roseWave linear infinite;
+}
+@keyframes roseWave{
+  0%{transform:translateY(100vh) rotate(0deg);}
+  100%{transform:translateY(-20vh) rotate(360deg);}
+}
+.effects span{
+  position:fixed;
+  bottom:-40px;
+  font-size:26px;
+  animation:float 5s linear infinite;
+  opacity:.9;
+}
+@keyframes float{
+  from{transform:translateY(0) rotate(0deg);}
+  to{transform:translateY(-120vh) rotate(360deg);}
+}
+.final{
+  font-size:60px;
+  color:#ff6fb7;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+<body>
+<div id="background"></div>
+<div class="effects" id="effects"></div>
+
+<!-- الصفحة الأولى -->
+<div class="page active" id="page1">
+  <h1>اشتقتيلي؟</h1>
+  <div>
+    <button onclick="yesLove()">نعم</button>
+    <button onclick="noLove()">لا</button>
+  </div>
+</div>
+
+<!-- صفحة لا -->
+<div class="page" id="pageNo">
+  <h2 style="font-size:28px;color:#ffd6e7;">
+    منو مشكل المهم اشتقتلك انا
+  </h2>
+</div>
+
+<!-- صفحة نعم -->
+<div class="page" id="pageYes">
+  <p style="white-space:pre-line;font-size:20px;color:#ffd6e7;">
+و انا اشتقتلك يا سوستي
+انا بشتاقلك بهدوء
+شوق ما بيوجع بس دايمًا حاضر
+
+بحبك حب مريح
+ما فيه ضغط ولا طلبات
+حب صادق طالع من قلبي
+
+وجودك بحياتي احلى شعور
+ولما تغيبي بحس بشي ناقص
+وبشتاقلك كثير
+
+مشاعري ناحيتك ثابتة
+وما بتتغير
+أنا معك لأن قلبي مرتاح
+وبحبك لأنك إنتِ وبس
+  </p>
+</div>
+
+<!-- الصفحة النهائية -->
+<div class="page" id="pageFinal">
+  <div class="final">بحبك يا سوستي ❤️</div>
+</div>
+
+<!-- الموسيقى -->
+<audio id="music" autoplay loop>
+  <source src="https://www.youtube.com/embed/mnoVdMSj-IQ?autoplay=1" type="audio/mpeg">
+</audio>
+
+<script>
+let effectInterval;
+let imageCount = 40; // عدد نسخ الصورة
+let roseCount = 30; // عدد الورود
+
+// إضافة الصور المتحركة بموجة سلسة
+for(let i=0;i<imageCount;i++){
+  let img = document.createElement("img");
+  img.src="https://i.postimg.cc/fLdgjMp1/e61242f4-a6cf-429b-b976-c9e51c67c81b.jpg";
+  img.className="moving-image";
+  img.style.left=Math.random()*90+"vw";
+  img.style.top=Math.random()*80+"vh";
+  img.style.width=(80+Math.random()*50)+"px";
+  img.style.animationDuration=(5+Math.random()*10)+"s";
+  document.getElementById("background").appendChild(img);
+}
+
+// إضافة الورود
+for(let i=0;i<roseCount;i++){
+  let r = document.createElement("span");
+  r.className="rose";
+  r.innerHTML="🌹";
+  r.style.left=Math.random()*100+"vw";
+  r.style.fontSize=(15+Math.random()*25)+"px";
+  r.style.animationDuration=(5+Math.random()*5)+"s";
+  document.getElementById("background").appendChild(r);
+}
+
+function clearEffects(){
+  clearInterval(effectInterval);
+  document.getElementById("effects").innerHTML="";
+}
+
+function startEffects(symbols){
+  clearEffects();
